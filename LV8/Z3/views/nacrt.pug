@@ -1,0 +1,27 @@
+doctype html
+html
+    head
+        title Prijedlog aktivnosti
+    body
+        h1 Prijedlog aktivnosti
+        form
+            label(for="naslov") Naslov
+            br
+            input#naslov(type="text", name="naslov")
+            br
+            label(for="opis") Kratki opis
+            br
+            textarea#opis(name="opis")
+            br
+            label(for="kategorija") Kategorija
+            br
+            select#kategorija(name="kategorija")
+                option(value="") -- odaberite --
+                each k in kategorije
+                    option(value=k)= k
+            br
+            br
+            input#sacuvaj(type="button", value="Sačuvaj")
+            input#obrisi(type="button", value="Obriši nacrt")
+        p#poruka
+        script(src="nacrt.js")
