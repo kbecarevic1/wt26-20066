@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Kartice</title>
+        <style>
+            #meni a {
+                display: inline-block;
+                padding: 8px 16px;
+                border: 1px solid #999;
+                border-bottom: none;
+                text-decoration: none;
+                color: black;
+            }
+            #meni a.aktivna {
+                background: #ddd;
+            }
+            #okvir {
+                border: 1px solid #999;
+                padding: 16px;
+                min-height: 150px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="meni">
+            <a href="#" data-stranica="stranica1.html">Stranica 1</a
+            ><a href="#" data-stranica="stranica2.html">Stranica 2</a
+            ><a href="#" data-stranica="stranica3.html">Stranica 3</a>
+        </div>
+        <div id="okvir"></div>
+
+        <script>
+            function ucitaj(url) {
+                let ajax = new XMLHttpRequest();
+                ajax.onreadystatechange = function () {
+                    if (ajax.readyState == 4 && ajax.status == 200)
+                        document.getElementById("okvir").innerHTML =
+                            ajax.responseText;
+                    if (ajax.readyState == 4 && ajax.status == 404)
+                        document.getElementById("okvir").innerHTML =
+                            "Greska: nepoznat URL";
+                };
+                ajax.open("GET", url, true);
+                ajax.send();
+            }
+
+            let linkovi = document.querySelectorAll("#meni a");
+            linkovi.forEach(function (link) {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    linkovi.forEach(function (l) {
+                        l.classList.remove("aktivna");
+                    });
+                    link.classList.add("aktivna");
+                    ucitaj(link.dataset.stranica);
+                });
+            });
+
+            linkovi[0].click();
+        </script>
+    </body>
+</html>
