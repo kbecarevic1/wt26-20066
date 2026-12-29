@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Provjera vremena</title>
+</head>
+<body>
+    <h1>Provjera vremena</h1>
+
+    <label for="vrijeme">Početak aktivnosti (HH:MM):</label>
+    <input type="text" id="vrijeme">
+    <button id="provjeri">Provjeri</button>
+    <p id="rezultatVrijeme"></p>
+
+    <label for="recenica">Rečenica:</label>
+    <input type="text" id="recenica" size="60">
+    <button id="pronadji">Pronađi vremena</button>
+    <ul id="rezultatRecenica"></ul>
+
+    <script>
+        const reVrijeme = /^([01]\d|2[0-3]):[0-5]\d$/;
+        const reTekst = /(?<=^|\s)([01]\d|2[0-3]):[0-5]\d(?=\s|$)/g;
+
+        document.getElementById("provjeri").addEventListener("click", function() {
+            const unos = document.getElementById("vrijeme").value;
+            const rezultat = document.getElementById("rezultatVrijeme");
+
+            if (reVrijeme.test(unos)) {
+                rezultat.textContent = "Vrijeme je ispravno.";
+            } else {
+                rezultat.textContent = "Neispravno vrijeme.";
+            }
+        });
+
+        document.getElementById("pronadji").addEventListener("click", function() {
+            const tekst = document.getElementById("recenica").value;
+            const lista = document.getElementById("rezultatRecenica");
+            const pronadjena = tekst.match(reTekst);
+
+            lista.innerHTML = "";
+
+            if (!pronadjena) {
+                lista.innerHTML = "<li>Nema pronađenih vremena.</li>";
+                return;
+            }
+
+            pronadjena.forEach(function(v) {
+                const li = document.createElement("li");
+                li.textContent = v;
+                lista.appendChild(li);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>For u while</title>
+</head>
+<body>
+    <h1>Zamjena for petlji while petljama</h1>
+
+    <textarea id="ulaz" rows="15" cols="60"></textarea>
+    <br>
+    <button id="zamijeni">Zamijeni</button>
+    <pre id="izlaz"></pre>
+
+    <script>
+        const re = /^([ \t]*)for\s*\(([^;]*);([^;]*);([^)]*)\)\s*\{([\s\S]*?)^\1\}/gm;
+
+        function zamijeni(kod) {
+            return kod.replace(re, function(cijelo, uvlaka, init, uslov, korak, tijelo) {
+                return uvlaka + init.trim() + ";\n" +
+                    uvlaka + "while (" + uslov.trim() + ") {" +
+                    tijelo +
+                    uvlaka + "    " + korak.trim() + ";\n" +
+                    uvlaka + "}";
+            });
+        }
+
+        document.getElementById("zamijeni").addEventListener("click", function() {
+            const kod = document.getElementById("ulaz").value;
+            document.getElementById("izlaz").textContent = zamijeni(kod);
+        });
+    </script>
+</body>
+</html>
